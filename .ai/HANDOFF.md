@@ -37,10 +37,10 @@ Demande RKO du 24/11 : verifier si CVS est sur le grand livre + brancher tout ce
 - Autre session (CVS) prevenue : ne pas basculer depuis sa branche.
 
 ## Reste a faire (par RKO)
-- PR #150 FUSIONNEE dans main le 25/11 20:43 UTC.
-- PR #152 (autre session, espace Compta) : en conflit avec main depuis la fusion de #150 ; l'autre session est prevenue.
-- GitHub Actions bloque au niveau du compte (jobs qui ne demarrent pas) : verifier Settings > Billing.
-- Deployer, puis prod : npm run ledger:check -- --name "CVS" ; bascule CVS en essai puis en reel (RAPPORT.md §7).
+- PR #150 et #152 FUSIONNEES dans main (25/11). #149 avait annule #147 sur main : retabli par l'autre session dans #152.
+- Verifie le 29/11 sur main @ 59c5754 (PR jusqu'a #160) : typecheck OK, suite API 1226/1226.
+- GitHub Actions toujours a verifier (Settings > Billing) si les jobs ne demarrent pas.
+- Prod : npm run ledger:check -- --name "CVS" ; bascule CVS en essai puis en reel (RAPPORT.md §7).
 - Question ouverte : bouton « Ajouter un produit » introuvable (page Stock, roles OWNER/COMPTABLE).
 
 ## Notes / pieges
