@@ -1,5 +1,5 @@
 STATUS: IN_PROGRESS
-Agent: claude — 2026-11-25
+Agent: claude — 2026-11-29
 
 ## Objectif
 Pilote ComptaUp pour CVS (clinique/pharmacie vétérinaire) : module poussins, partie double, audit des chiffres réels.
@@ -62,7 +62,11 @@ Pilote ComptaUp pour CVS (clinique/pharmacie vétérinaire) : module poussins, p
 
 - 25/11 soir : « ok fusion ; fermer » de RKO → #150 puis #152 FUSIONNÉES (main = 7ca6c28) ; #146/#148/#151 fermées. Découvert : la fusion de #149 (droits caissière) avait effacé #147 (paramétrage Excel, 21 fichiers, migration 20261123120000, OPENING_BALANCE) → main ne compilait plus ; rétabli dans #152 (29b1363), changements de #149 conservés. CI locale sur main : typecheck, lint, builds, secrets, RBAC, 1211 tests OK.
 
+- 29/11 : RKO « ok » → #155 (marge du compte de résultat sur le coût d'achat des marchandises vendues, méthode 3, alerte articles sans prix d'achat) et #156 (CI économe : PR vers main, pas de brouillon, pas de doc seule, annulation, plafonds ; consigne « PR en brouillon » dans CLAUDE.md) FUSIONNÉES. Vérifié avant fusion sur main à jour (#153/#154/#157/#158/#160 d'autres sessions, rien d'effacé) : 1227 tests OK. Pas de budget GitHub Actions (décision RKO) : CI bloquée jusqu'à la remise à zéro du quota.
+- Décision RKO : activation partie double CVS début décembre.
+
 ## Reste à faire
+- (prochaine étape) Début décembre : guider RKO pour l'activation CVS (zone OHADA 01/01→31/12/2026, reprise, stock d'ouverture, ledger-cutover essai puis réel). CVS doit compléter les prix d'achat des articles signalés par l'alerte du compte de résultat.
 - (prochaine étape) Vérifier le déploiement (Railway/Vercel) puis activation CVS par RKO : zone OHADA 01/01→31/12/2026, reprise, stock d'ouverture, ledger-cutover en essai puis réel. Prévenir la session « Fichiers Excel paramétrables » (session_01DwRRrzswENXQjJWVE1KbmW, sur le PC de RKO : message refusé depuis le cloud) que #147 a été rétabli.
 - (ancien) RKO : « ok fusion » #150 puis #152 (ou CI GitHub rétablie). Ensuite bascule CVS depuis main (zone OHADA 01/01→31/12/2026, reprise, stock d'ouverture, ledger-cutover). #146/#148/#151 : à fermer (remplacées), sur accord de RKO.
 - (ancien) CCA/PCA 476/477 avec extourne, puis export journal type FEC ; puis rapport du matin à RKO. Fusion #146 → #148 → #151 seulement sur « ok fusion » (ou CI vert).
