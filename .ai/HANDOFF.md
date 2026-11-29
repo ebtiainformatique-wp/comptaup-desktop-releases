@@ -1,4 +1,4 @@
-STATUS: DONE
+STATUS: IN_PROGRESS
 Agent: claude — 2026-11-24
 
 ## Objectif
@@ -36,10 +36,12 @@ Demande RKO du 24/11 : verifier si CVS est sur le grand livre + brancher tout ce
 - PR https://github.com/ebtiainformatique-wp/INTENDANCE-BUSINESS-/pull/150 ouverte, NON fusionnee.
 - Autre session (CVS) prevenue : ne pas basculer depuis sa branche.
 
+## En cours (29/11) : export mois par mois du compte de resultat
+- Branche INTENDANCE-BUSINESS- claude/compte-resultat-pdf-mensuel (depuis main @ 2b849da), PR en BROUILLON
+  (consigne quota CI). API ?vue=mensuel + choix web + corrections dates/lignes des exports.
+- Reste : verifier suite complete, ouvrir PR brouillon, la passer prete apres verification.
+
 ## Reste a faire (par RKO)
-- PR #150 et #152 FUSIONNEES dans main (25/11). #149 avait annule #147 sur main : retabli par l'autre session dans #152.
-- Verifie le 29/11 sur main @ 59c5754 (PR jusqu'a #160) : typecheck OK, suite API 1226/1226.
-- GitHub Actions toujours a verifier (Settings > Billing) si les jobs ne demarrent pas.
 - Prod : npm run ledger:check -- --name "CVS" ; bascule CVS en essai puis en reel (RAPPORT.md §7).
 - Question ouverte : bouton « Ajouter un produit » introuvable (page Stock, roles OWNER/COMPTABLE).
 
