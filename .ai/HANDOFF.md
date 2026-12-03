@@ -38,7 +38,7 @@ Demande RKO du 24/11 : verifier si CVS est sur le grand livre + brancher tout ce
 
 ## Fait (29/11) : export mois par mois du compte de resultat
 - PR https://github.com/ebtiainformatique-wp/INTENDANCE-BUSINESS-/pull/161 (branche claude/compte-resultat-pdf-mensuel),
-  passee « prete » apres verification locale (API 1231/1231, web 29/29, parcours navigateur OK). Attend « ok fusion ».
+  passee « prete » apres verification locale. Conflit avec main (#162, logo) resolu le 03/12 (commit 0cd9b84) : API 1240/1240. Attend « ok fusion ».
 
 ## Reste a faire (par RKO)
 - Prod : npm run ledger:check -- --name "CVS" ; bascule CVS en essai puis en reel (RAPPORT.md §7).
