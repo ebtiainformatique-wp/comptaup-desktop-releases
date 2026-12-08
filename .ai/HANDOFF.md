@@ -1,5 +1,5 @@
 STATUS: IN_PROGRESS
-Agent: claude — 2026-11-29
+Agent: claude — 2026-12-08
 
 ## Objectif
 Pilote ComptaUp pour CVS (clinique/pharmacie vétérinaire) : module poussins, partie double, audit des chiffres réels.
@@ -65,7 +65,11 @@ Pilote ComptaUp pour CVS (clinique/pharmacie vétérinaire) : module poussins, p
 - 29/11 : RKO « ok » → #155 (marge du compte de résultat sur le coût d'achat des marchandises vendues, méthode 3, alerte articles sans prix d'achat) et #156 (CI économe : PR vers main, pas de brouillon, pas de doc seule, annulation, plafonds ; consigne « PR en brouillon » dans CLAUDE.md) FUSIONNÉES. Vérifié avant fusion sur main à jour (#153/#154/#157/#158/#160 d'autres sessions, rien d'effacé) : 1227 tests OK. Pas de budget GitHub Actions (décision RKO) : CI bloquée jusqu'à la remise à zéro du quota.
 - Décision RKO : activation partie double CVS début décembre.
 
+- 08/12 : PR #166 (claude/supprimer-client) : Tiers → « Supprimer » une fiche client SANS historique (409 sinon, avec message + conseil de renommer ; audit) + bouton « Modifier » sur la fiche client. CI locale verte (1241 tests), PR passée « prête ». Décision RKO : renommer/supprimer plutôt que fusionner les doublons (branche fusion-doublons abandonnée).
+- 08/12 : bilan CVS du 02/12 demandé : impossible depuis le cloud (prod injoignable) → RKO doit envoyer captures/export de « Bilan du jour ».
+
 ## Reste à faire
+- (prochaine étape) « ok fusion » de RKO sur #166.
 - (prochaine étape) Début décembre : guider RKO pour l'activation CVS (zone OHADA 01/01→31/12/2026, reprise, stock d'ouverture, ledger-cutover essai puis réel). CVS doit compléter les prix d'achat des articles signalés par l'alerte du compte de résultat.
 - (prochaine étape) Vérifier le déploiement (Railway/Vercel) puis activation CVS par RKO : zone OHADA 01/01→31/12/2026, reprise, stock d'ouverture, ledger-cutover en essai puis réel. Prévenir la session « Fichiers Excel paramétrables » (session_01DwRRrzswENXQjJWVE1KbmW, sur le PC de RKO : message refusé depuis le cloud) que #147 a été rétabli.
 - (ancien) RKO : « ok fusion » #150 puis #152 (ou CI GitHub rétablie). Ensuite bascule CVS depuis main (zone OHADA 01/01→31/12/2026, reprise, stock d'ouverture, ledger-cutover). #146/#148/#151 : à fermer (remplacées), sur accord de RKO.
