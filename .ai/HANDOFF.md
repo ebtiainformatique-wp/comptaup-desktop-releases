@@ -69,6 +69,7 @@ Pilote ComptaUp pour CVS (clinique/pharmacie vétérinaire) : module poussins, p
 - 08/12 : bilan CVS du 02/12 demandé : impossible depuis le cloud (prod injoignable) → RKO doit envoyer captures/export de « Bilan du jour ».
 
 ## Reste à faire
+- (en attente RKO, 08/12) Doublons clients dans les créances : cause = nom tapé sans choisir la suggestion → receivable.service.ts:224 et sale.service.ts:599 créent toujours un nouveau client. Option A proposée (réutiliser la fiche si nom identique normalisé, obliger à choisir si plusieurs). Puis faille npm exceljs/unzipper (contrôle security rouge).
 - #166 FUSIONNÉE le 08/12 (f2d26e5). (prochaine étape) RKO : vérifier les boutons Supprimer/Modifier après déploiement ; réponse attendue sur la mise à jour exceljs/unzipper (contrôle security rouge sur toute PR).
 - (prochaine étape) Début décembre : guider RKO pour l'activation CVS (zone OHADA 01/01→31/12/2026, reprise, stock d'ouverture, ledger-cutover essai puis réel). CVS doit compléter les prix d'achat des articles signalés par l'alerte du compte de résultat.
 - (prochaine étape) Vérifier le déploiement (Railway/Vercel) puis activation CVS par RKO : zone OHADA 01/01→31/12/2026, reprise, stock d'ouverture, ledger-cutover en essai puis réel. Prévenir la session « Fichiers Excel paramétrables » (session_01DwRRrzswENXQjJWVE1KbmW, sur le PC de RKO : message refusé depuis le cloud) que #147 a été rétabli.
