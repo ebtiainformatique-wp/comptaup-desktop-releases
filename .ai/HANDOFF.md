@@ -68,6 +68,8 @@ Pilote ComptaUp pour CVS (clinique/pharmacie vétérinaire) : module poussins, p
 - 08/12 : PR #166 (claude/supprimer-client) : Tiers → « Supprimer » une fiche client SANS historique (409 sinon, avec message + conseil de renommer ; audit) + bouton « Modifier » sur la fiche client. CI locale verte (1241 tests), PR passée « prête ». Décision RKO : renommer/supprimer plutôt que fusionner les doublons (branche fusion-doublons abandonnée).
 - 08/12 : bilan CVS du 02/12 demandé : impossible depuis le cloud (prod injoignable) → RKO doit envoyer captures/export de « Bilan du jour ».
 
+- 10/12 : PR #167 (claude/faille-excel) : overrides unzipper ^0.12.5 (GHSA-2756-j7rr-9464), CI locale verte, passée « prête ». Attend « ok fusion ».
+
 ## Reste à faire
 - (en attente RKO, 08/12) Doublons clients dans les créances : cause = nom tapé sans choisir la suggestion → receivable.service.ts:224 et sale.service.ts:599 créent toujours un nouveau client. Option A proposée (réutiliser la fiche si nom identique normalisé, obliger à choisir si plusieurs). Puis faille npm exceljs/unzipper (contrôle security rouge).
 - #166 FUSIONNÉE le 08/12 (f2d26e5). (prochaine étape) RKO : vérifier les boutons Supprimer/Modifier après déploiement ; réponse attendue sur la mise à jour exceljs/unzipper (contrôle security rouge sur toute PR).
