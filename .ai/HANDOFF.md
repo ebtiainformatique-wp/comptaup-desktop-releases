@@ -70,7 +70,7 @@ Pilote ComptaUp pour CVS (clinique/pharmacie vétérinaire) : module poussins, p
 
 - 10/12 : PR #167 (claude/faille-excel) : overrides unzipper ^0.12.5 (GHSA-2756-j7rr-9464), CI locale verte, passée « prête ». Attend « ok fusion ».
 
-- 19/12 : PR #168 (claude/caisse-vente-annulee) : l'annulation d'une vente est rattachée à la caissière qui l'avait encaissée (bilan du jour filtré par vendeur + clôture). Constat CVS : vente 32 500 F annulée, caisse caissière inchangée. 1242 tests OK, passée « prête ». Attend « ok fusion ». #167 (faille Excel) attend aussi « ok fusion ».
+- 19/12 : PR #168 (claude/caisse-vente-annulee) : l'annulation d'une vente est rattachée à la caissière qui l'avait encaissée (bilan du jour filtré par vendeur + clôture). Constat CVS : vente 32 500 F annulée, caisse caissière inchangée. 1242 tests OK, passée « prête ». #167 et #168 FUSIONNÉES le 19/12.
 
 ## Reste à faire
 - (en attente RKO, 08/12) Doublons clients dans les créances : cause = nom tapé sans choisir la suggestion → receivable.service.ts:224 et sale.service.ts:599 créent toujours un nouveau client. Option A proposée (réutiliser la fiche si nom identique normalisé, obliger à choisir si plusieurs). Puis faille npm exceljs/unzipper (contrôle security rouge).
