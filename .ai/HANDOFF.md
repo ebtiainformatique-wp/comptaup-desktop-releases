@@ -73,6 +73,7 @@ Pilote ComptaUp pour CVS (clinique/pharmacie vétérinaire) : module poussins, p
 - 19/12 : PR #168 (claude/caisse-vente-annulee) : l'annulation d'une vente est rattachée à la caissière qui l'avait encaissée (bilan du jour filtré par vendeur + clôture). Constat CVS : vente 32 500 F annulée, caisse caissière inchangée. 1242 tests OK, passée « prête ». #167 et #168 FUSIONNÉES le 19/12.
 
 ## Reste à faire
+- PR #169 (branche claude/export-ventes-produits) : colonne « Produits vendus » dans l'export ventes PDF/Excel/CSV. Vérifiée en local (1244 tests), passée en prête ; attendre « ok fusion » de RKO.
 - (en attente RKO, 08/12) Doublons clients dans les créances : cause = nom tapé sans choisir la suggestion → receivable.service.ts:224 et sale.service.ts:599 créent toujours un nouveau client. Option A proposée (réutiliser la fiche si nom identique normalisé, obliger à choisir si plusieurs). Puis faille npm exceljs/unzipper (contrôle security rouge).
 - #166 FUSIONNÉE le 08/12 (f2d26e5). (prochaine étape) RKO : vérifier les boutons Supprimer/Modifier après déploiement ; réponse attendue sur la mise à jour exceljs/unzipper (contrôle security rouge sur toute PR).
 - (prochaine étape) Début décembre : guider RKO pour l'activation CVS (zone OHADA 01/01→31/12/2026, reprise, stock d'ouverture, ledger-cutover essai puis réel). CVS doit compléter les prix d'achat des articles signalés par l'alerte du compte de résultat.
