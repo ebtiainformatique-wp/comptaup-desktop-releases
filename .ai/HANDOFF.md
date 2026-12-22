@@ -80,7 +80,7 @@ Pilote ComptaUp pour CVS (clinique/pharmacie vétérinaire) : module poussins, p
   S6 Sentry : je code (inactif sans clé), RKO crée le compte ; S7 opérations en attente visibles par le propriétaire ; S8 en-tête PDF « Mode de paiement ». S9 (2FA) NON retenu.
   TOUT CODÉ ET POUSSÉ (22/12 soir), PR prêtes, attendent « ok fusion » de RKO. ORDRE DE FUSION OBLIGATOIRE :
   #190 (es-toolkit, audit npm « high » qui faisait échouer le job security de toutes les PR) → #183 S1 → #184 S2 → #185 S4 → #186 S8 → #187 S3 → #188 S5 (contient S3) → #189 S7 (contient S3+S5, migration OfflinePendingWrite) → #191 S6 Sentry.
-  Intégration locale des 9 branches (tmp-integration, non poussée) : typecheck/lint/builds/audit/RBAC/tests web OK ; tests API voir ci-dessous.
+  Intégration locale des 9 branches (tmp-integration, non poussée) : typecheck/lint/builds/audit/RBAC/tests web OK ; tests API 1300/1300.
   Après fusion : relancer le job security des PR si besoin. RKO doit créer le compte Sentry (docs/guide-sentry.md) et mettre SENTRY_DSN dans Railway.
   Piège local : après npm ci, supprimer apps/web/.next sinon « Cannot find module tailwindcss » au build.
 - 22/12 soir : dépense supprimée sans effet sur la caisse de la caissière (remboursement rattaché à l'annulateur, miroir de #168). PR https://github.com/ebtiainformatique-wp/INTENDANCE-BUSINESS-/pull/182 (claude/annulation-depense-caisse) FUSIONNÉE le 22/12 (CI verte). RKO veut ensuite des questions chantier par chantier (S1-S9), puis exécution sans interruption ; la 1re AskUserQuestion a été interrompue par ce signalement : la reposer.
