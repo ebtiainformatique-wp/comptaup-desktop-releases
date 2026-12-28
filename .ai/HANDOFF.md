@@ -1,5 +1,5 @@
 STATUS: IN_PROGRESS
-Agent: claude — 2026-12-20
+Agent: claude — 2026-12-28
 
 ## Objectif
 Pilote ComptaUp pour CVS (clinique/pharmacie vétérinaire) : module poussins, partie double, audit des chiffres réels.
@@ -81,7 +81,7 @@ Pilote ComptaUp pour CVS (clinique/pharmacie vétérinaire) : module poussins, p
   FUSIONNÉ sur « ok fusion tout » de RKO (28/12) : #190, #183, #184, #185, #186, #187, #188, #189, #191 dans cet ordre (main = c662cc3). Intégration re-testée juste avant : 1300 tests API + 29 web, builds, audit, RBAC OK.  CI main verte (typecheck-lint-build, test, security). Déployé : Vercel OK, Railway inspiring-creativity OK (migration OfflinePendingWrite appliquée au déploiement) ; melodious-reverence toujours en échec (ancien, à faire vérifier par RKO). Sentry BRANCHÉ par RKO le 28/12 (SENTRY_DSN dans Railway inspiring-creativity) : quand RKO signale une erreur, demander le lien Sentry.
   #190 (es-toolkit, audit npm « high » qui faisait échouer le job security de toutes les PR) → #183 S1 → #184 S2 → #185 S4 → #186 S8 → #187 S3 → #188 S5 (contient S3) → #189 S7 (contient S3+S5, migration OfflinePendingWrite) → #191 S6 Sentry.
   Intégration locale des 9 branches (tmp-integration, non poussée) : typecheck/lint/builds/audit/RBAC/tests web OK ; tests API 1300/1300.
-  Après fusion : relancer le job security des PR si besoin. RKO doit créer le compte Sentry (docs/guide-sentry.md) et mettre SENTRY_DSN dans Railway.
+  Prochaine étape : attendre les retours de RKO sur les tests CVS des nouveautés (S1-S8) ; restent en suspens côté RKO : melodious-reverence, doublons PHENYVET existants (via la page Doublons), sauvegardes Neon.
   Piège local : après npm ci, supprimer apps/web/.next sinon « Cannot find module tailwindcss » au build.
 - 22/12 soir : dépense supprimée sans effet sur la caisse de la caissière (remboursement rattaché à l'annulateur, miroir de #168). PR https://github.com/ebtiainformatique-wp/INTENDANCE-BUSINESS-/pull/182 (claude/annulation-depense-caisse) FUSIONNÉE le 22/12 (CI verte). RKO veut ensuite des questions chantier par chantier (S1-S9), puis exécution sans interruption ; la 1re AskUserQuestion a été interrompue par ce signalement : la reposer.
 - 22/12 CHECK-UP n°2 (fonctionnel, code main 1f51662) présenté à RKO, attend son avis par numéro. Constats : (1) fournisseurs tapés → doublons (purchase.service l.649, payable.service l.157) ; (2) gros achats ~9 requêtes/ligne → risque P2028 comme les ventes ; (3) inventaire complet (~370 articles) : validation ~7 requêtes/article corrigé, délai 60 s → risque d'échec ; création (nested create) et sauvegarde des comptages ligne par ligne ; (4) désactiver un doublon garde son stock caché, pas d'outil pour regrouper deux fiches (attention décision 08/12 : pas de fusion) ; (5) en-tête PDF « Mode de paiement » ; (6) pas de Sentry ; (7) file hors-ligne visible seulement sur l'appareil. Suggestions S1-S9 dans le message du 22/12.
