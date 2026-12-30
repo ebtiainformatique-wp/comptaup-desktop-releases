@@ -23,10 +23,16 @@ Travail autonome demande par RKO jusqu'a la PR ; ne PAS fusionner sans « ok fus
    (ventes reelles des clients convertis), activite des commerciaux, objectifs mensuels (nb nouveaux clients, CA).
 9. Sources : saisie manuelle (doublons telephone/nom), import Excel (modele), demandes vitrines -> prospect auto.
 
+## Fait (30/12)
+- Branche claude/module-prospection poussee : schema + migration 20261230213931_prospection_module (ajouts seuls),
+  services (prospection, prospection-stats, prospection-import), API /api/v1/prospection, job rappel 06:30,
+  raccords vitrines (showcase.service) et ventes (sale.controller, confirmation commande terrain),
+  15 tests test/prospection.test.ts verts ; pages web /prospection, /prospection/[id], /prospection/clients/[id],
+  menu « Prospection » (Ventes et clients) avec compteur de relances.
+
 ## Reste a faire (prochaine etape en premier)
-1. Env local (npm ci, Postgres 5433), explorer conventions (field-visit service/route/tests, pages web).
-2. Schema Prisma + migration ; services/API + tests ; pages web ; pilotage ; import ; vitrines ; verif navigateur.
-3. PR brouillon -> prete.
+1. Verification navigateur (entreprise fictive), suite API complete + web.
+2. docs/spec-prospection.md, PR brouillon -> prete apres verif.
 
 ## Notes / pieges
 - Nouveau conteneur le 30/12 : rien d'installe (node_modules, Postgres a relancer).
