@@ -1,52 +1,33 @@
-STATUS: DONE
-Agent: claude — 2026-11-24
+STATUS: IN_PROGRESS
+Agent: claude — 2026-12-30
 
 ## Objectif
-Etats financiers conformes SYSCOHADA (bilan, compte de resultat, tableau de bord coherents),
-code dans INTENDANCE-BUSINESS-, branche `claude/etats-financiers-normes` (pas de PR, pas en prod).
-Demande RKO du 24/11 : verifier si CVS est sur le grand livre + brancher tout ce qui doit l'etre.
+Module « Prospection » (CRM prospects et clients) dans Compta-Up (depot INTENDANCE-BUSINESS-),
+branche `claude/module-prospection` (depuis main @ 460d68d), PR en BROUILLON puis « prete » apres verif locale.
+Travail autonome demande par RKO jusqu'a la PR ; ne PAS fusionner sans « ok fusion ».
 
-## Fait
-- Script lecture seule `npm run ledger:check -- --name "CVS"` (a lancer par RKO sur la prod).
-- Ventes 701/706, achats ventiles par nature, migration 20261124200000_financial_statements_roles.
-- A-nouveaux des creances/dettes manuelles (+ openingDate), etape dans la reprise d'historique.
-- syscohada-statements.service.ts : CR SYSCOHADA (soldes intermediaires, CMV) + bilan decompose,
-  rapports version 2 (methodVersion), tableau de bord et score de sante alignes.
-- Bug date comptable : entryDate en jour metier (toBusinessDate / toBusinessDateBound).
-- Garde-fous de saisie, scripts/ledger-realign.ts (simulation par defaut), vues web SYSCOHADA.
-- Tests : etats-financiers-syscohada.test.ts (8) + garde-fous-saisie.test.ts (4) ;
-  suite complete 1175/1175 au 1er passage (avant garde-fous), 2e passage en cours.
-- AUDIT.md, fixtures/attendu.md a la racine de INTENDANCE-BUSINESS-.
+## Decisions RKO (30/12)
+1. Tous secteurs ; module activable/desactivable dans Reglages (actif par defaut). Reutilise la fiche Client
+   (assignedUserId, zone, acquisitionChannel) ; raccord aux visites terrain et aux demandes vitrines.
+2. Prospect = fiche DISTINCTE du client ; « Convertir en client » (ou auto a la 1re vente : client meme telephone).
+3. Etapes : Nouveau > Contacte > Interesse/RDV > Devis/Negociation > Gagne | Perdu (motif) ;
+   renommables/ajout/ordre dans Reglages ; vue colonnes (Kanban) + liste.
+4. Note : etoiles 1-5 manuelles + commentaire (prospects et clients) ; score auto 0-100 pour les clients
+   (CA, frequence, anciennete/recence, retards et creances).
+5. Suivi : journal d'activites (appel, visite, WhatsApp/SMS, e-mail, RDV, note), taches/relances
+   (« mes taches du jour », retard en rouge), opportunite chiffree (montant, probabilite %, date prevue,
+   piece jointe facultative) ; PAS de vrai module de devis.
+6. Rappels : DANS L'APPLICATION seulement (badge/notification), pas de SMS/WhatsApp.
+7. Droits : COMMERCIAL ne voit que son portefeuille ; OWNER, COMPTABLE, MANAGER_TERRAIN voient tout et reattribuent.
+8. Pilotage : taux de transformation (par commercial/periode, delai moyen, motifs de perte), CA genere
+   (ventes reelles des clients convertis), activite des commerciaux, objectifs mensuels (nb nouveaux clients, CA).
+9. Sources : saisie manuelle (doublons telephone/nom), import Excel (modele), demandes vitrines -> prospect auto.
 
-## Decisions RKO (24/11 soir, travail autonome demande jusqu'a la PR)
-1. Fusionner moi-meme claude/partie-double-avant-cvs + claude/etats-financiers-normes (nouvelle branche commune),
-   un seul jeu de comptes de charges (622/618/605/6281/627), correction dates, tests 100 %, prevenir l'autre session.
-2. Rattrapage (ledger-realign) integre a la bascule ledger-cutover (dryRun = apercu, reel = corrections puis bascule).
-3. Prix d'achat : avertissement a la saisie + anomalie sur bilan/CR (articles en stock sans prix d'achat).
-4. Soldes d'ouverture inexpliques -> 121 Report a nouveau (pas 111, pas 471).
-5. Ecritures deja datees en UTC : ne rien faire (seules les nouvelles sont corrigees) -> retirer la liste du script ? garder liste info.
-6. Compte de repli 638 Autres charges externes pour le nouveau ; 628 existant renomme "ancien compte divers" ;
-   rattrapage reclasse 628 divers -> 638 sur exercices ouverts.
-7. Amortissement : mois de 30 jours (annee 360), dotation mensuelle constante.
-8. Ouvrir une PR vers main, NE PAS fusionner.
-
-## Fait (nuit du 24/11)
-- Branche commune claude/etats-financiers-fusion (main a jour + partie-double-avant-cvs + etats-financiers-normes).
-- Decisions 1-8 appliquees ; suite API 1194/1194, web 28/28.
-- PR https://github.com/ebtiainformatique-wp/INTENDANCE-BUSINESS-/pull/150 ouverte, NON fusionnee.
-- Autre session (CVS) prevenue : ne pas basculer depuis sa branche.
-
-## Fait (29/11) : export mois par mois du compte de resultat
-- PR https://github.com/ebtiainformatique-wp/INTENDANCE-BUSINESS-/pull/161 (branche claude/compte-resultat-pdf-mensuel),
-  passee « prete » apres verification locale. Conflit avec main (#162, logo) resolu le 03/12 (commit 0cd9b84) : API 1240/1240. Attend « ok fusion ».
-
-## Reste a faire (par RKO)
-- Prod : npm run ledger:check -- --name "CVS" ; bascule CVS en essai puis en reel (RAPPORT.md §7).
-- Attendre « ok fusion » de la PR #161.
-- Question ouverte : bouton « Ajouter un produit » introuvable (page Stock, roles OWNER/COMPTABLE).
+## Reste a faire (prochaine etape en premier)
+1. Env local (npm ci, Postgres 5433), explorer conventions (field-visit service/route/tests, pages web).
+2. Schema Prisma + migration ; services/API + tests ; pages web ; pilotage ; import ; vitrines ; verif navigateur.
+3. PR brouillon -> prete.
 
 ## Notes / pieges
-- Base de test locale : Postgres 16 du conteneur sur le port 5433 (data /var/tmp/pgdata),
-  pas de Docker. `npm run test:db:setup` apres chaque migration.
-- La reprise d'historique met les soldes inexpliques en RESERVES (111) alors que le stock
-  d'ouverture va en REPORT_A_NOUVEAU (121) : a trancher par RKO.
+- Nouveau conteneur le 30/12 : rien d'installe (node_modules, Postgres a relancer).
+- Consigne CI (CLAUDE.md 29/11) : PR en brouillon, « prete » seulement apres verif locale complete.
