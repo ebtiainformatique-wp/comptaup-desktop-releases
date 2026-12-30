@@ -1,4 +1,4 @@
-STATUS: IN_PROGRESS
+STATUS: DONE
 Agent: claude — 2026-12-30
 
 ## Objectif
@@ -30,9 +30,13 @@ Travail autonome demande par RKO jusqu'a la PR ; ne PAS fusionner sans « ok fus
   15 tests test/prospection.test.ts verts ; pages web /prospection, /prospection/[id], /prospection/clients/[id],
   menu « Prospection » (Ventes et clients) avec compteur de relances.
 
-## Reste a faire (prochaine etape en premier)
-1. Verification navigateur (entreprise fictive), suite API complete + web.
-2. docs/spec-prospection.md, PR brouillon -> prete apres verif.
+- Verifie : 15 tests module, suite API 1339/1339 (base neuve), web typecheck/lint/29 tests,
+  parcours navigateur commercial + patron + mobile OK. Spec : docs/spec-prospection.md.
+- PR https://github.com/ebtiainformatique-wp/INTENDANCE-BUSINESS-/pull/205 passee « prete » (CI lancee), NON fusionnee.
+
+## Reste a faire (par RKO)
+1. Relire et donner le « ok fusion » de la PR #205 ; deployer (migration additive).
+2. Optionnel : choisir les objectifs mensuels des commerciaux et attribuer les prospects « a attribuer ».
 
 ## Notes / pieges
 - Nouveau conteneur le 30/12 : rien d'installe (node_modules, Postgres a relancer).
