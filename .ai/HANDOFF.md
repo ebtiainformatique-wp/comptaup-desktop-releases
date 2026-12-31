@@ -32,10 +32,11 @@ Travail autonome demande par RKO jusqu'a la PR ; ne PAS fusionner sans « ok fus
 
 - Verifie : 15 tests module, suite API 1339/1339 (base neuve), web typecheck/lint/29 tests,
   parcours navigateur commercial + patron + mobile OK. Spec : docs/spec-prospection.md.
-- PR https://github.com/ebtiainformatique-wp/INTENDANCE-BUSINESS-/pull/205 passee « prete » (CI lancee), NON fusionnee.
+- PR #205 FUSIONNEE dans main le 31/12 (merge f6d8b3c) apres CI verte, sur « ok fusion » de RKO.
+  Ajouts en cours de CI : matrice RBAC regeneree, js-yaml 4.3.3 (alerte GHSA-2xrw-5p2q-h55j qui rendait main rouge).
 
 ## Reste a faire (par RKO)
-1. Relire et donner le « ok fusion » de la PR #205 ; deployer (migration additive).
+1. Deployer : migration 20261230213931_prospection_module (ajouts seuls) a appliquer en production.
 2. Optionnel : choisir les objectifs mensuels des commerciaux et attribuer les prospects « a attribuer ».
 
 ## Notes / pieges
